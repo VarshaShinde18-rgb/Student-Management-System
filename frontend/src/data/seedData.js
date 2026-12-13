@@ -1,0 +1,38 @@
+// Demonstration records only. Seed CRUD is persisted to this browser's localStorage.
+export const seedData = {
+  DEPARTMENT: [
+    { dept_id: 1, dept_name: "Computer Science", total_students: 2, total_faculty: 2, budget: 250000, hod_name: "Dr. Meera Shah" },
+    { dept_id: 2, dept_name: "Mechanical Engineering", total_students: 2, total_faculty: 2, budget: 220000, hod_name: "Dr. Aditi Deshmukh" },
+    { dept_id: 3, dept_name: "Civil Engineering", total_students: 1, total_faculty: 1, budget: 210000, hod_name: "Dr. Priya Patil" },
+    { dept_id: 4, dept_name: "Electronics Engineering", total_students: 1, total_faculty: 1, budget: 230000, hod_name: "Dr. Rajesh Joshi" },
+    { dept_id: 5, dept_name: "Electronics and Telecommunication Engineering", total_students: 2, total_faculty: 1, budget: 240000, hod_name: "Dr. Sneha Iyer" },
+    { dept_id: 6, dept_name: "Automobile Engineering", total_students: 1, total_faculty: 1, budget: 190000, hod_name: "Prof. Arjun Khan" },
+    { dept_id: 7, dept_name: "Information Technology (IT)", total_students: 1, total_faculty: 2, budget: 250000, hod_name: "Dr. Ritu Nair" },
+  ],
+  student: [
+    { student_id: 1001, name: "Aarav Mehta", email: "aarav@example.edu", phone: 9876543210, dob: "2005-03-14", dept_id: 1, age: 21, gender: "male" },
+    { student_id: 1002, name: "Ananya Rao", email: "ananya@example.edu", phone: 9876543211, dob: "2006-08-22", dept_id: 1, age: 20, gender: "female" },
+    { student_id: 1003, name: "Kavya Iyer", email: "kavya.iyer@example.edu", phone: 9876543213, dob: "2005-05-04", dept_id: 2, age: 21, gender: "female" },
+    { student_id: 1004, name: "Rohan Deshmukh", email: "rohan.deshmukh@example.edu", phone: 9876543214, dob: "2004-11-18", dept_id: 2, age: 22, gender: "male" },
+    { student_id: 1005, name: "Isha Kulkarni", email: "isha.kulkarni@example.edu", phone: 9876543215, dob: "2006-01-27", dept_id: 3, age: 20, gender: "female" },
+    { student_id: 1006, name: "Aditya Kulkarni", email: "aditya.kulkarni@example.edu", phone: 9876543216, dob: "2005-09-11", dept_id: 4, age: 21, gender: "male" },
+    { student_id: 1007, name: "Neha Patil", email: "neha.patil@example.edu", phone: 9876543217, dob: "2006-04-03", dept_id: 5, age: 20, gender: "female" },
+    { student_id: 1008, name: "Vivek Nair", email: "vivek.nair@example.edu", phone: 9876543218, dob: "2005-12-09", dept_id: 5, age: 21, gender: "male" },
+    { student_id: 1009, name: "Sahil Joshi", email: "sahil.joshi@example.edu", phone: 9876543219, dob: "2004-07-14", dept_id: 6, age: 22, gender: "male" },
+    { student_id: 1010, name: "Mira Shah", email: "mira.shah@example.edu", phone: 9876543220, dob: "2006-10-25", dept_id: 7, age: 20, gender: "female" },
+  ],
+  faculty: [
+    { faculty_id: 201, dept_id: 1, faculty_name: "Dr. Meera Shah", email: "meera@example.edu", phone: 9876543212, salary: 85000, joining_date: "2020-06-01" },
+    { faculty_id: 202, dept_id: 1, faculty_name: "Dr. Nikhil Rao", email: "nikhil.rao@example.edu", phone: 9876543221, salary: 82000, joining_date: "2021-07-12" },
+    { faculty_id: 203, dept_id: 2, faculty_name: "Dr. Aditi Deshmukh", email: "aditi.deshmukh@example.edu", phone: 9876543222, salary: 88000, joining_date: "2019-08-05" },
+    { faculty_id: 204, dept_id: 2, faculty_name: "Prof. Karan Kulkarni", email: "karan.kulkarni@example.edu", phone: 9876543223, salary: 76000, joining_date: "2022-01-17" },
+    { faculty_id: 205, dept_id: 3, faculty_name: "Dr. Priya Patil", email: "priya.patil@example.edu", phone: 9876543224, salary: 90000, joining_date: "2018-06-11" },
+    { faculty_id: 206, dept_id: 4, faculty_name: "Dr. Rajesh Joshi", email: "rajesh.joshi@example.edu", phone: 9876543225, salary: 83000, joining_date: "2020-09-14" },
+    { faculty_id: 207, dept_id: 5, faculty_name: "Dr. Sneha Iyer", email: "sneha.iyer@example.edu", phone: 9876543226, salary: 87000, joining_date: "2019-11-04" },
+    { faculty_id: 208, dept_id: 6, faculty_name: "Prof. Arjun Khan", email: "arjun.khan@example.edu", phone: 9876543227, salary: 79000, joining_date: "2021-03-22" },
+    { faculty_id: 209, dept_id: 7, faculty_name: "Dr. Ritu Nair", email: "ritu.nair@example.edu", phone: 9876543228, salary: 91000, joining_date: "2017-07-03" },
+    { faculty_id: 210, dept_id: 7, faculty_name: "Prof. Manish Verma", email: "manish.verma@example.edu", phone: 9876543229, salary: 81000, joining_date: "2022-08-16" },
+  ],
+  COURSE: [{ course_id: 301, course_Name: "Web Development", COURSE_CODE: "CS301", FEES: 12000, INSTRUCTOR_NAME: "Dr. Meera Shah", TOTAL_STUDENTS: 2 }],
+  subjects: [], CLASSROOM: [], enrollment: [], fees: [], Examination: [], Result: [], Library: [], Attendance: [], Assignment: [], Hostel: [],
+};

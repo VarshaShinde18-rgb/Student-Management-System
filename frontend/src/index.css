@@ -1,9 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+:root {
+  --purple: #6D45A6;
+  --deep-purple: #241735;
+  --accent-secondary: #A78BCE;
+  --ink: #FFFFFF;
+  --muted: #E9DDF5;
+  --border: #6D45A6;
+  --lavender: #15121C;
 }
 
 html {
@@ -12,9 +22,14 @@ html {
 
 body {
   min-width: 320px;
-  font-family: 'DM Sans', sans-serif;
-  background: #f7f7f2;
-  color: #17251c;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: #15121C;
+  color: #FFFFFF;
+}
+
+h1, h2, h3, h4, h5, h6, button, nav, label, .eyebrow,
+input, select, textarea, th, .stat-label {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Segoe UI', sans-serif;
 }
 
 button,
@@ -29,11 +44,11 @@ button {
 }
 
 ::selection {
-  background: #dfe9dd;
-  color: #17251c;
+  background: #241735;
+  color: #FFFFFF;
 }
 
 :focus-visible {
-  outline: 3px solid #8fa992;
+  outline: 3px solid #A78BCE;
   outline-offset: 2px;
 }

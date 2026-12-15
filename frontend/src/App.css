@@ -729,36 +729,28 @@ tbody tr:hover { background: #f1ecf8; }
 }
 @media (prefers-reduced-motion: reduce) { .content:has(.welcome-panel) .module-feature { animation: none; } }
 
-/* Fit all nine student table columns at standard desktop widths; stack on phones. */
-.student-table-scroll { overflow-x: hidden; }
-.student-record-table { width: 100%; min-width: 0; table-layout: fixed; }
-.student-record-table th, .student-record-table td { padding: 11px 7px; font-size: 13px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
-.student-record-table th { color: #49316f; font-size: 12px; }
-.student-record-table th:nth-child(1), .student-record-table td:nth-child(1) { width: 7%; }
-.student-record-table th:nth-child(2), .student-record-table td:nth-child(2) { width: 14%; }
-.student-record-table th:nth-child(3), .student-record-table td:nth-child(3) { width: 17%; }
-.student-record-table th:nth-child(4), .student-record-table td:nth-child(4) { width: 10%; }
-.student-record-table th:nth-child(5), .student-record-table td:nth-child(5) { width: 11%; }
-.student-record-table th:nth-child(6), .student-record-table td:nth-child(6) { width: 12%; }
-.student-record-table th:nth-child(7), .student-record-table td:nth-child(7) { width: 5%; }
-.student-record-table th:nth-child(8), .student-record-table td:nth-child(8) { width: 9%; }
-.student-record-table th:nth-child(9), .student-record-table td:nth-child(9) { width: 15%; }
-.student-record-table .actions-heading { text-align: left; }
-.student-record-table .row-actions { justify-content: flex-start; gap: 3px; }
-.student-record-table .row-actions button { width: 28px; height: 29px; padding: 0; flex: 0 0 28px; display: inline-grid; place-items: center; }
+/* Keep student columns readable while allowing the table to scroll within its panel. */
+.student-table-scroll { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+.student-record-table { width: 100%; min-width: 1266px; table-layout: auto; }
+.student-record-table th, .student-record-table td { min-width: 72px; padding: 12px 14px; font-size: 13px; line-height: 1.45; white-space: nowrap; overflow-wrap: normal; vertical-align: middle; }
+.student-record-table th { color: #E9DDF5; font-size: 12px; }
+.student-record-table th:nth-child(1), .student-record-table td:nth-child(1) { min-width: 92px; text-align: center; }
+.student-record-table th:nth-child(2), .student-record-table td:nth-child(2) { min-width: 170px; }
+.student-record-table th:nth-child(3), .student-record-table td:nth-child(3) { min-width: 245px; }
+.student-record-table th:nth-child(4), .student-record-table td:nth-child(4) { min-width: 140px; }
+.student-record-table th:nth-child(5), .student-record-table td:nth-child(5) { min-width: 145px; }
+.student-record-table th:nth-child(6), .student-record-table td:nth-child(6) { min-width: 155px; }
+.student-record-table th:nth-child(7), .student-record-table td:nth-child(7) { min-width: 72px; text-align: center; }
+.student-record-table th:nth-child(8), .student-record-table td:nth-child(8) { min-width: 105px; text-align: center; }
+.student-record-table th:nth-child(9), .student-record-table td:nth-child(9) { min-width: 142px; }
+.student-record-table .actions-heading { text-align: center; }
+.student-record-table .student-actions-cell .row-actions { justify-content: center; gap: 5px; }
+.student-record-table .row-actions button { width: 34px; height: 32px; padding: 0; flex: 0 0 34px; display: inline-grid; place-items: center; }
 .table-toolbar p, .table-footnote { color: #493b57; }
 .table-toolbar .eyebrow { color: #654194; }
 .data-panel .empty-state p { color: #493b57; }
 @media (max-width: 760px) {
-  .student-table-scroll { overflow: visible; background: transparent; }
-  .student-record-table, .student-record-table tbody { width: 100%; display: block; }
-  .student-record-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
-  .student-record-table tbody { display: grid; gap: 12px; }
-  .student-record-table tbody tr { padding: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; border: 1px solid #ded3eb; border-radius: 11px; background: #fff; box-shadow: 0 7px 16px #49316f0e; }
-  .student-record-table tbody td { min-width: 0; width: auto; padding: 8px 4px; display: grid; grid-template-columns: minmax(70px,.75fr) minmax(0,1fr); gap: 7px; border: 0; border-bottom: 1px solid #f0eaf5; color: #393044; font-size: 13px; overflow-wrap: anywhere; }
-  .student-record-table tbody td::before { content: attr(data-label); color: #604187; font-size: 11px; font-weight: 750; }
-  .student-record-table tbody td.student-actions-cell { grid-column: 1 / -1; grid-template-columns: minmax(70px,.75fr) minmax(0,1fr); border-bottom: 0; }
-  .student-record-table .row-actions { flex-wrap: wrap; }
+  .student-table-scroll { background: #241735; }
 }
 
 /* Landing typography and matched hero actions. */
@@ -2293,10 +2285,11 @@ td, .data-table { font-family: "DM Sans", "Segoe UI", sans-serif; }
 .app-shell:not(:has(.analytics-dashboard)) .search-input::placeholder { color: #A78BCE; }
 .app-shell:not(:has(.analytics-dashboard)) .table-scroll { background: #241735; }
 .app-shell:not(:has(.analytics-dashboard)) table { min-width: 720px; }
-.app-shell:not(:has(.analytics-dashboard)) thead th { padding: 14px 13px; border-color: #6D45A666; color: #FFFFFF; background: #39245F; font-size: 13px; }
-.app-shell:not(:has(.analytics-dashboard)) tbody td { padding: 13px; border-color: #6D45A64D; color: #E9DDF5; font-size: 13px; }
-.app-shell:not(:has(.analytics-dashboard)) tbody tr:nth-child(even) { background: #15121C; }
-.app-shell:not(:has(.analytics-dashboard)) tbody tr:hover { background: #302044; }
+.app-shell:not(:has(.analytics-dashboard)) thead th { padding: 14px 13px; border-color: #6D45A666; color: #FFFFFF; background: #39245F; font-size: 15px; }
+.app-shell:not(:has(.analytics-dashboard)) tbody tr { background: #FFFFFF; }
+.app-shell:not(:has(.analytics-dashboard)) tbody td { padding: 13px; border-color: #E5DCEC; color: #241638; background: transparent; font-size: 15px; font-weight: 500; }
+.app-shell:not(:has(.analytics-dashboard)) tbody tr:nth-child(even) { background: #F3EDF9; }
+.app-shell:not(:has(.analytics-dashboard)) tbody tr:hover { background: #E9DDF5; }
 .app-shell:not(:has(.analytics-dashboard)) .row-actions button { min-width: 34px; min-height: 32px; padding: 7px; border-color: #6D45A6; color: #E9DDF5; background: #241735; }
 .app-shell:not(:has(.analytics-dashboard)) .row-actions button:hover { border-color: #A78BCE; color: #FFFFFF; background: #6D45A6; }
 .app-shell:not(:has(.analytics-dashboard)) .row-actions .delete-action { border-color: #A78BCE77; color: #E8DCC8; background: #241735; }
@@ -2311,8 +2304,8 @@ td, .data-table { font-family: "DM Sans", "Segoe UI", sans-serif; }
 .app-shell:not(:has(.analytics-dashboard)) .empty-state h3 { color: #FFFFFF; }
 .app-shell:not(:has(.analytics-dashboard)) .empty-state p { color: #E9DDF5; }
 .app-shell:not(:has(.analytics-dashboard)) .table-toolbar p { color: #E9DDF5; }
-.app-shell:not(:has(.analytics-dashboard)) .student-record-table th,
-.app-shell:not(:has(.analytics-dashboard)) .student-record-table td { color: #E9DDF5; }
+.app-shell:not(:has(.analytics-dashboard)) .student-record-table th { color: #FFFFFF; }
+.app-shell:not(:has(.analytics-dashboard)) .student-record-table td { color: #241638; }
 
 @keyframes analytics-ambient-drift { from { transform: translate3d(-2%,0,0) scale(.96); } to { transform: translate3d(3%,2%,0) scale(1.05); } }
 @keyframes analytics-welcome-orbit { from { transform: translateY(-4px) scale(.97); } to { transform: translateY(8px) scale(1.03); } }
@@ -2357,9 +2350,9 @@ td, .data-table { font-family: "DM Sans", "Segoe UI", sans-serif; }
   .app-shell:not(:has(.analytics-dashboard)) .data-panel-top { align-items: flex-start; flex-direction: column; }
   .app-shell:not(:has(.analytics-dashboard)) .search-input { width: 100%; }
   .app-shell:not(:has(.analytics-dashboard)) .table-scroll { max-width: calc(100vw - 30px); }
-  .app-shell:not(:has(.analytics-dashboard)) .student-table-scroll { max-width: none; }
-  .app-shell:not(:has(.analytics-dashboard)) .student-record-table tbody tr { border-color: #6D45A6; background: #241735; }
-  .app-shell:not(:has(.analytics-dashboard)) .student-record-table tbody td { border-color: #6D45A64D; color: #E9DDF5; }
+  .app-shell:not(:has(.analytics-dashboard)) .student-table-scroll { max-width: 100%; }
+  .app-shell:not(:has(.analytics-dashboard)) .student-record-table tbody tr { border-color: #E5DCEC; background: #FFFFFF; }
+  .app-shell:not(:has(.analytics-dashboard)) .student-record-table tbody td { border-color: #E5DCEC; color: #241638; }
 }
 @media (max-width: 430px) {
   .app-shell:has(.analytics-dashboard) .dashboard-page-heading time { max-width: 54%; text-align: right; }
@@ -3621,5 +3614,305 @@ td, .data-table { font-family: "DM Sans", "Segoe UI", sans-serif; }
   color: #24123D;
 }
 .app-shell:has(.student-record-table) .student-record-table tbody td {
-  color: #39245F;
+  color: #241638;
 }
+
+/* Students records: keep every column readable and confine overflow to this table. */
+.app-shell:has(.student-record-table) .student-table-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #A78BCE #241735;
+}
+.app-shell:has(.student-record-table) .student-record-table {
+  width: 100%;
+  min-width: 1330px;
+  table-layout: auto;
+}
+.app-shell:has(.student-record-table) .student-record-table th,
+.app-shell:has(.student-record-table) .student-record-table td {
+  min-width: 0;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  vertical-align: middle;
+}
+.app-shell:has(.student-record-table) .student-record-table th {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.app-shell:has(.student-record-table) .student-record-table td {
+  color: #F4EFF9;
+}
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(1),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(1) { min-width: 100px; text-align: center; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(2),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(2) { min-width: 190px; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(3),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(3) { min-width: 260px; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(4),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(4) { min-width: 145px; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(5),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(5) { min-width: 155px; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(6),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(6) { min-width: 175px; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(7),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(7),
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(8),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(8) { min-width: 100px; text-align: center; }
+.app-shell:has(.student-record-table) .student-record-table th:nth-child(9),
+.app-shell:has(.student-record-table) .student-record-table td:nth-child(9) { min-width: 145px; }
+.app-shell:has(.student-record-table) .student-record-table th.actions-heading { text-align: center; }
+.app-shell:has(.student-record-table) .student-record-table .student-actions-cell .row-actions { justify-content: center; gap: 6px; }
+.app-shell:has(.student-record-table) .student-record-table .row-actions button { width: 34px; height: 34px; min-width: 34px; padding: 0; flex: 0 0 34px; display: inline-grid; place-items: center; }
+@media (max-width: 760px) {
+  .app-shell:has(.student-record-table) .student-table-scroll { max-width: 100%; }
+  .app-shell:has(.student-record-table) .student-record-table th,
+  .app-shell:has(.student-record-table) .student-record-table td { padding: 12px 13px; font-size: 13px; }
+}
+
+/* Keep every records table inside its own scroll area on compact screens. */
+.app-shell:has(.data-panel) { min-width:0; max-width:100%; overflow-x:clip; }
+.app-shell:has(.data-panel) .main-area,
+.app-shell:has(.data-panel) .content,
+.app-shell:has(.data-panel) .data-panel { min-width:0; max-width:100%; }
+.app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll table {
+  width:100%;
+  min-width:980px;
+  table-layout:auto;
+}
+.app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll th,
+.app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll td {
+  white-space:nowrap;
+  word-break:normal;
+  overflow-wrap:normal;
+  vertical-align:middle;
+}
+@media (max-width:760px) {
+  .app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll { max-width:100%; }
+  .app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll th,
+  .app-shell:has(.data-panel):not(:has(.student-record-table)) .table-scroll td { padding:12px 13px; font-size:13px; }
+}
+
+/* Final landing-page overrides: App.css is loaded after the page stylesheet. */
+.site-page { width:100%; overflow-x:clip; }
+.site-page .academic-board { width:100%; margin-left:0; padding:clamp(22px,3vw,38px) 0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.site-page .academic-board::before { background:radial-gradient(ellipse at 25% 35%,#A78BCE20,transparent 68%); }
+.college-intro-grid { margin-top:28px; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(28px,6vw,82px); }
+.college-copy { max-width:520px; }
+.college-copy h2 { color:#FFFFFF; font:700 clamp(32px,4vw,48px)/1.12 "Plus Jakarta Sans",sans-serif; letter-spacing:-1.8px; }
+.college-copy h2 span { color:#CBB5E6; }
+.college-copy p { margin:16px 0 18px; color:#E9DDF5; font-size:16px; line-height:1.75; }
+.college-copy a { color:#F0D78E; font-size:13px; font-weight:700; text-decoration:none; }
+.college-copy a:hover { color:#FFFFFF; }
+.college-photo-card { position:relative; min-width:0; margin:0; padding:9px; overflow:hidden; border:1px solid #6D45A6; border-radius:16px; background:linear-gradient(145deg,#39245F,#15121C); box-shadow:0 18px 42px #08060c55; }
+.college-photo-card img { width:100%; height:clamp(230px,30vw,390px); display:block; object-fit:cover; border-radius:10px; }
+.college-photo-card figcaption { padding:11px 7px 3px; color:#E9DDF5; font-size:11px; letter-spacing:.04em; }
+.college-photo-card figcaption a { color:#F0D78E; text-underline-offset:3px; }
+.system-info-section { max-width:none; padding:clamp(42px,6vw,76px) clamp(20px,4.5vw,68px); color:#FFFFFF; background:linear-gradient(135deg,#15121C,#241735 58%,#1B1525); }
+.system-info-section > .section-kicker { width:min(100%,1280px); margin:0 auto 22px; color:#E9DDF5; }
+.system-info-section > .section-kicker span { color:#CBB5E6; }
+.system-info-grid { width:min(100%,1280px); margin:auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.system-info-grid article { min-width:0; padding:20px 18px; border:1px solid #6D45A688; border-radius:12px; background:linear-gradient(145deg,#302044,#211536); box-shadow:0 9px 22px #08060c33,inset 0 1px #ffffff12; transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.system-info-grid article:hover { transform:translateY(-3px); border-color:#A78BCE; box-shadow:0 14px 26px #08060c55; }
+.system-info-grid article > span { width:40px; height:40px; margin-bottom:13px; display:grid; place-items:center; border:1px solid #A78BCE77; border-radius:11px; color:#E9DDF5; background:#6D45A644; }
+.system-info-grid h3 { margin-bottom:7px; color:#FFFFFF; font:650 15px/1.35 "Plus Jakarta Sans",sans-serif; }
+.system-info-grid p { color:#E9DDF5; font-size:12px; line-height:1.6; }
+.site-page .feature-pages-window { overflow:hidden; }
+.site-page .feature-pages-track { width:200%; }
+.site-page .feature-page { width:50%; min-width:0; flex:0 0 50%; grid-template-columns:repeat(7,minmax(0,1fr)); }
+@media (max-width:1050px) {
+  .system-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .site-page .feature-page { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:700px) {
+  .college-intro-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .college-copy h2 { font-size:36px; }
+  .college-copy p { font-size:14px; }
+  .college-photo-card img { height:250px; }
+  .system-info-section { padding:40px 20px; }
+  .system-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .system-info-grid article { padding:15px 13px; }
+  .system-info-grid h3 { font-size:13px; }
+  .system-info-grid p { font-size:11px; }
+  .site-page .feature-page { width:50%; min-width:0; flex-basis:50%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .site-page .feature-mini-card { min-height:158px; }
+}
+@media (max-width:440px) {
+  .site-page .site-header { height:auto; min-height:68px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; gap:6px 10px; }
+  .site-page .brand-name { max-width:48vw; }
+  .site-page .header-actions { margin-left:auto; }
+  .site-page .site-nav { order:3; width:100%; flex:0 0 100%; justify-content:center; gap:24px; margin:4px 0 0; }
+}
+@media (max-width:390px) {
+  .system-info-grid { grid-template-columns:minmax(0,1fr); }
+  .site-page .feature-page { grid-template-columns:minmax(0,1fr); }
+  .site-page .feature-mini-card { min-height:128px; }
+  .college-photo-card img { height:210px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .system-info-grid article { transition:none; }
+  .system-info-grid article:hover { transform:none; }
+}
+
+/* Shared responsive refinements for the dashboard and every records module. */
+@media (max-width: 760px) {
+  .app-shell:not(:has(.overview-content)) { height:auto; min-height:100dvh; overflow:visible; }
+  .app-shell:not(:has(.overview-content)) .main-area { height:auto; min-height:100dvh; overflow:visible; }
+  .app-shell:not(:has(.overview-content)) .topbar { position:sticky; top:0; z-index:8; min-height:62px; padding:9px 14px; }
+  .app-shell:not(:has(.overview-content)) .topbar-title .dashboard-header-mark { display:none; }
+  .app-shell:not(:has(.overview-content)) .content { padding:16px 14px 28px; }
+  .app-shell:not(:has(.overview-content)) .table-toolbar { align-items:flex-start; gap:12px; }
+  .app-shell:not(:has(.overview-content)) .table-toolbar h2 { font-size:clamp(22px,6vw,28px); }
+  .app-shell:not(:has(.overview-content)) .table-toolbar p { max-width:48ch; font-size:13px; line-height:1.55; }
+  .app-shell:not(:has(.overview-content)) .add-record-button { flex:0 0 44px; width:44px; min-height:44px; }
+  .app-shell:not(:has(.overview-content)) .data-panel { padding:12px; }
+  .app-shell:not(:has(.overview-content)) .data-panel-top { flex-wrap:wrap; gap:10px; }
+  .app-shell:not(:has(.overview-content)) .data-panel-top .search-input { width:100%; min-width:0; min-height:42px; font-size:14px; }
+  .app-shell:not(:has(.overview-content)) .table-scroll { border-radius:9px; scrollbar-width:thin; scrollbar-color:#A78BCE #241735; }
+  .app-shell:not(:has(.overview-content)) .table-scroll table { min-width:980px; }
+  .app-shell:not(:has(.overview-content)) .table-scroll th,
+  .app-shell:not(:has(.overview-content)) .table-scroll td { min-height:48px; padding:12px 14px; font-size:14px; }
+  .app-shell:not(:has(.overview-content)) .row-actions { gap:7px; }
+  .app-shell:not(:has(.overview-content)) .row-actions button { width:38px; height:38px; }
+  .app-shell .attendance-analytics, .app-shell .analytics-dashboard, .app-shell .overview-content { min-width:0; max-width:100%; }
+  .app-shell .attendance-filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .app-shell .attendance-chart-grid, .app-shell .attendance-summary-grid { grid-template-columns:minmax(0,1fr); }
+  .app-shell .attendance-chart-card, .app-shell .analytics-chart-card, .app-shell .reference-chart-card { min-width:0; max-width:100%; }
+  .site-page .site-header { grid-template-columns:minmax(0,1fr) auto; }
+  .site-page .site-nav { flex-wrap:wrap; }
+  .site-page .hero { min-height:0; }
+  .site-page .hero-campus-visual { width:100%; min-width:0; }
+  .site-page .system-info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .site-page .feature-pages-window { overflow:hidden; }
+  .site-page .feature-pages-track { width:200%; }
+  .site-page .feature-page { width:50%; min-width:0; flex:0 0 50%; }
+  .signin-page { min-height:100dvh; padding:16px; }
+  .signin-shell { width:min(100%,520px); }
+  .signin-form-wrap { width:100%; padding:24px; }
+}
+@media (max-width: 480px) {
+  .app-shell:not(:has(.overview-content)) .topbar { padding:8px 10px; }
+  .app-shell:not(:has(.overview-content)) .topbar-right { gap:6px; }
+  .app-shell:not(:has(.overview-content)) .dashboard-logout { min-height:36px; padding:0 9px; }
+  .app-shell:not(:has(.overview-content)) .content { padding:12px 10px 22px; }
+  .app-shell:not(:has(.overview-content)) .table-toolbar { gap:8px; }
+  .app-shell:not(:has(.overview-content)) .table-toolbar p { font-size:12px; }
+  .app-shell:not(:has(.overview-content)) .data-panel { padding:9px; }
+  .app-shell .attendance-filter-grid { grid-template-columns:minmax(0,1fr); }
+  .app-shell .attendance-filter-grid input, .app-shell .attendance-filter-grid select { min-height:42px; font-size:14px; }
+  .site-page .system-info-grid { grid-template-columns:minmax(0,1fr); }
+  .site-page .feature-page { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .site-page .feature-mini-card { min-height:150px; }
+  .signin-form-wrap { padding:20px 17px; }
+}
+@media (max-width: 360px) {
+  .site-page .feature-page { grid-template-columns:minmax(0,1fr); }
+  .app-shell:has(.overview-content) .dashboard-search { width:min(120px,34vw); }
+}
+
+@media (max-width: 760px) {
+  .drawer-layer { width: 100%; }
+  .dashboard-drawer { width: min(360px, 100%); }
+}
+
+.app-shell:has(.data-panel) .table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.app-shell:has(.data-panel) .table-scroll thead th {
+  color: #FFFFFF;
+  background: #39245F;
+  border-color: #6D45A6;
+  font-size: 15px !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.app-shell:has(.data-panel) .table-scroll tbody tr {
+  color: #241638;
+  background: #FFFFFF;
+}
+.app-shell:has(.data-panel) .table-scroll tbody tr:nth-child(even) {
+  background: #F3EDF9;
+}
+.app-shell:has(.data-panel) .table-scroll tbody tr:hover {
+  background: #E9DDF5;
+}
+.app-shell:has(.data-panel) .table-scroll tbody td {
+  color: #241638;
+  background: transparent;
+  border-color: #E5DCEC;
+  font-size: 15px !important;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.app-shell:has(.data-panel) .table-scroll .status-badge {
+  color: #241638;
+}
+@media (max-width: 760px) {
+  .app-shell:has(.data-panel) .table-scroll thead th,
+  .app-shell:has(.data-panel) .table-scroll tbody td {
+    font-size: 14px !important;
+  }
+}
+
+/* Final, active rules: the imported App.css follows pages.css in the app entry. */
+.site-page .hero .academic-board {
+  margin:0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  box-shadow:none;
+}
+.app-shell:has(.student-record-table) .student-table-scroll {
+  display:block;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.app-shell:has(.student-record-table) .student-record-table {
+  width:max-content;
+  min-width:1330px;
+  table-layout:auto;
+}
+.app-shell:has(.student-record-table) .student-record-table th,
+.app-shell:has(.student-record-table) .student-record-table td {
+  padding:12px 14px;
+  font-size:15px;
+  white-space:nowrap;
+}
+@media (max-width: 760px) {
+  .app-shell:has(.student-record-table) .student-record-table th,
+  .app-shell:has(.student-record-table) .student-record-table td { font-size:14px; }
+}
+
+.site-page .academic-motifs span:first-child { display:none; }
+.site-page .college-photo-card img { height:auto; object-fit:contain; }

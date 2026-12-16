@@ -2,7 +2,7 @@
 
 ## 1. Project overview
 
-Student Management System is a responsive college administration frontend with a public landing page, frontend-only demo login, protected dashboard, and CRUD screens for 14 academic record types. The repository contains a Vite/React frontend under `frontend/`; it does not contain a backend or database.
+Student Management System has a Vite/React frontend under `frontend/` and a Django authentication API scaffold under `backend/`. Google OAuth login, application JWT sessions, and health endpoints are implemented. Academic record UI screens cover 14 record types, but their API and database schema are not yet implemented because the authoritative SQL schema was not supplied.
 
 ## 2. Technology stack and versions
 
@@ -10,7 +10,7 @@ Student Management System is a responsive college administration frontend with a
 - Vite: `^8.4.0`; React plugin: `^6.3.0`
 - JavaScript ES modules, CSS, npm (`frontend/package-lock.json`)
 - Oxlint: `^1.94.0`
-- No routing library, UI framework, database driver, or server API routes are installed. A small History API router handles the landing, login, and protected dashboard paths.
+- A small History API router handles the landing, Google login, and protected dashboard paths. The backend uses Django REST Framework, Simple JWT, Google Auth, and MySQL.
 
 The lockfile pins exact transitive versions. Use Node.js 20.19+ or 22.12+ for Vite 8. Check your installed versions with `node --version` and `npm --version`.
 
@@ -23,8 +23,8 @@ Install a supported Node.js LTS release and npm. A modern browser is required. B
 ```text
 frontend/
   public/                 Static public assets
-  src/App.jsx              Path routing, demo session guard, dashboard and record screens
-  src/pages/               Landing and demo login pages
+  src/App.jsx              Path routing, authenticated session guard, dashboard and record screens
+  src/pages/               Landing and Google sign-in pages
   src/config/api.js        API endpoints and environment settings
   src/data/seedData.js     Demonstration data
   src/services/            API client and record data source
@@ -45,16 +45,24 @@ npm ci
 
 ## 6. Run locally
 
-Copy `frontend/.env.example` to `frontend/.env.local` and choose seed or backend mode. Then run:
+Configure root `.env` from `.env.example` with a Google client ID and MySQL credentials. Configure `frontend/.env` with the matching public client ID and API URL. Install backend dependencies and apply reviewed migrations, then start Django and the frontend:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py runserver
+```
+
+In a second terminal:
 
 ```powershell
 cd frontend
 npm run dev
 ```
 
-Open the local URL printed by Vite for the landing page. Use `/login` to sign in and `/dashboard` to open the protected dashboard. Dashboard modules use hash URLs such as `/dashboard#/student`. Demo credentials are `admin@demo.com` / `admin123`; the session ends when the tab session ends or the user logs out.
-
-Demo authentication is client-side only and is not suitable for real users or sensitive data. The demo credentials are visible in the frontend bundle by design for this college project.
+Open the Vite URL and use `/login` to sign in with Google. `/dashboard` requires an application session, and module routes use hash URLs such as `/dashboard#/student`. The app access token stays in memory and the refresh token is held in an HttpOnly cookie.
 
 ## 7. Environment variables
 
@@ -65,6 +73,7 @@ Vite exposes only variables prefixed with `VITE_` to browser code. Never put pas
 | `VITE_ENABLE_SEED_DATA` | `true` selects sample records and local browser CRUD; `false` selects the backend API. |
 | `VITE_API_BASE_URL` | Public base URL for the API, e.g. `https://api.example.com/api`. |
 | `VITE_API_TIMEOUT_MS` | Request timeout in milliseconds (default `10000`). |
+| `VITE_GOOGLE_CLIENT_ID` | Public Google OAuth web client ID. Never use a client secret here. |
 
 Vite reads `.env.local` during development and build. Restart the dev server after changing values.
 
@@ -72,9 +81,9 @@ Vite reads `.env.local` during development and build. Restart the dev server aft
 
 Set `VITE_ENABLE_SEED_DATA=true`. Sample records are in `frontend/src/data/seedData.js`; edits persist to localStorage in that browser only. This mode does not persist to a server and must not be treated as shared production storage.
 
-## 9. Configure a future backend
+## 9. Configure the backend API
 
-Set `VITE_ENABLE_SEED_DATA=false` and set `VITE_API_BASE_URL`. The frontend expects JSON list responses (an array or `{ "data": [] }`) at the configured resource endpoints: `departments`, `students`, `faculty`, `courses`, `subjects`, `classrooms`, `enrollments`, `fees`, `examinations`, `results`, `library`, `attendance`, `assignments`, and `hostels`. Create, update, and delete use POST, PUT `/{id}`, and DELETE `/{id}`. Adapt `src/config/api.js` or `src/services/recordService.js` if your backend contract differs. The API should authorize each action and apply CORS rules. Bearer tokens, if a future sign-in flow stores `sms_access_token`, are attached by the shared client; this app currently has no authentication UI or token issuance.
+Set `VITE_ENABLE_SEED_DATA=false` and set `VITE_API_BASE_URL`. The Django scaffold currently implements authentication and health routes only. Academic collection paths are frontend expectations, not implemented API routes; map them only after the actual SQL schema and staff and record authorization rules are supplied. The shared client sends application bearer tokens and retries once after refresh.
 
 ## 10. Production build
 
@@ -118,7 +127,7 @@ Set **Root Directory** to `frontend`. Vercel should detect Vite. Use `npm instal
 
 ## 16. Production environment variables
 
-In **Project → Settings → Environment Variables**, add `VITE_ENABLE_SEED_DATA=true` for a demonstration deployment. For a real backend, set it to `false` and set `VITE_API_BASE_URL` to the public API URL. Add `VITE_API_TIMEOUT_MS` only if changing the default. Apply variables to the required environments and redeploy after changes; Vite embeds public values at build time.
+In **Project → Settings → Environment Variables**, use `VITE_ENABLE_SEED_DATA=false`, set `VITE_API_BASE_URL` to the public API URL and `VITE_GOOGLE_CLIENT_ID` to the public web client ID. Apply variables to the required environments and redeploy after changes; Vite embeds public values at build time.
 
 ## 17. Deploy
 
@@ -126,7 +135,7 @@ Choose **Deploy** in Vercel. Vercel installs dependencies and runs the productio
 
 ## 18. Test deployment
 
-Open the deployment URL, confirm the landing page, sign in with the demo credentials, visit the dashboard and each module, refresh `/dashboard` and a module URL, test logout and unauthorized access, try search and CRUD in seed mode, and check an invalid path for the 404 page. In backend mode, verify API responses and CORS in the browser network panel.
+Open the deployment URL and test Google login after supplying real OAuth configuration. Verify session refresh, logout, protected profile access, CORS, and health endpoints. Academic CRUD requires the schema mapping work documented below before it can be verified.
 
 ## 19. Custom domain
 
@@ -167,3 +176,9 @@ In Vercel **Deployments**, choose a previous successful production deployment an
 - Keep `.env` files out of Git and rotate backend credentials through backend secret settings.
 - Test seed and backend modes after API contract changes.
 - Review Vercel deployment status and preview changes before production merges.
+
+## 26. Django authentication backend
+
+The `backend/` directory now contains the Django API scaffold for Google sign-in, JWT sessions, and restricted health endpoints. Install `backend/requirements.txt`, configure the root `.env` from `.env.example`, and apply reviewed migrations only after confirming the target database's authentication schema. Use HTTPS, `DJANGO_DEBUG=False`, a strong secret, exact allowed hosts and CORS origins, `REFRESH_COOKIE_SECURE=True`, and the public Google web client ID in both backend and Vite configuration. The production Google authorized JavaScript origin must exactly match the frontend.
+
+The backend does not yet implement academic record CRUD: this workspace has no authoritative SQL schema, and `API_SCHEMA_MAPPING.md` is based only on frontend form metadata. Do not point the record UI at a production database until those tables and record-level permissions are mapped and implemented.

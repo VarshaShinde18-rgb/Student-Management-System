@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Bell, BookOpen, BookText, BriefcaseBusiness, Building2, CalendarDays, ChartColumn, ClipboardCheck, ClipboardList, ClipboardPen, CreditCard, Eye, GraduationCap, House, LayoutDashboard, LibraryBig, LogOut, Menu, Pencil, Plus, School, Search, Trash2, Users, X } from "lucide-react";
 import { ENABLE_SEED_DATA, loadRecords, removeRecord as deleteRemoteRecord, saveRecord as saveRemoteRecord } from "./services/recordService.js";
 import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import { clearSession, hasSession, googleLogin, logout as logoutRequest, refreshSession } from "./services/auth.js";
 import "./App.css";
 
 const database = [
@@ -1311,17 +1312,10 @@ function Dashboard({ onLogout }) {
   );
 }
 
-const DEMO_SESSION_KEY = "sms_demo_authenticated";
-
-function hasDemoSession() {
-  try { return window.sessionStorage.getItem(DEMO_SESSION_KEY) === "true"; }
-  catch { return false; }
-}
-
 function resolveRoute() {
   const path = window.location.pathname;
   if (path === "/" && window.location.hash.startsWith("#/")) {
-    if (!hasDemoSession()) {
+    if (!hasSession()) {
       window.history.replaceState({}, "", "/login");
       return "/login";
     }
@@ -1331,7 +1325,7 @@ function resolveRoute() {
   }
   if (path === "/" || path === "/login") return path;
   if (path === "/dashboard" || path.startsWith("/dashboard/")) {
-    if (!hasDemoSession()) {
+    if (!hasSession()) {
       window.history.replaceState({}, "", "/login");
       return "/login";
     }
@@ -1346,31 +1340,34 @@ function resolveRoute() {
 
 function App() {
   const [route, setRoute] = useState(resolveRoute);
+  const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
+    refreshSession().finally(() => { setRoute(resolveRoute()); setAuthReady(true); });
     const syncRoute = () => setRoute(resolveRoute());
     window.addEventListener("popstate", syncRoute);
     return () => window.removeEventListener("popstate", syncRoute);
   }, []);
 
   function navigate(path, replace = false) {
-    if (path.startsWith("/dashboard") && !hasDemoSession()) path = "/login";
+    if (path.startsWith("/dashboard") && !hasSession()) path = "/login";
     if (replace) window.history.replaceState({}, "", path);
     else window.history.pushState({}, "", path);
     setRoute(path.startsWith("/dashboard") ? "/dashboard" : path);
     window.scrollTo(0, 0);
   }
 
-  function login() {
-    window.sessionStorage.setItem(DEMO_SESSION_KEY, "true");
+  const login = useCallback(async (credential) => {
+    await googleLogin(credential);
     navigate("/dashboard", true);
-  }
+  }, []);
 
-  function logout() {
-    window.sessionStorage.removeItem(DEMO_SESSION_KEY);
+  async function logout() {
+    try { await logoutRequest(); } catch { clearSession(); }
     navigate("/", true);
   }
 
+  if (!authReady) return <main className="status-screen" aria-live="polite"><div><p>Restoring your session...</p></div></main>;
   if (route === "/dashboard") return <Dashboard onLogout={logout} />;
   if (route === "/login") return <LoginPage onLogin={login} onNavigate={navigate} />;
   if (route === "/not-found") return <main className="status-screen"><div><span className="eyebrow">404 Â· PAGE NOT FOUND</span><h1>We couldnâ€™t find that page.</h1><p>Try returning home to continue exploring ScholarDesk.</p><div className="status-actions"><button className="primary-button" onClick={() => navigate("/")}>Back to home</button><button className="secondary-button" onClick={() => window.history.back()}>Go back</button></div></div></main>;

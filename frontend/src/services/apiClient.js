@@ -1,18 +1,21 @@
 import { API_BASE_URL, API_TIMEOUT_MS } from "../config/api.js";
+import { clearSession, getAccessToken, refreshSession } from "./auth.js";
 
 export async function request(path, { method = "GET", body, headers = {}, ...options } = {}) {
   if (!API_BASE_URL) throw new Error("Backend is not configured. Set VITE_API_BASE_URL to enable API mode.");
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
   try {
-    const token = localStorage.getItem("sms_access_token");
-    const response = await fetch(`${API_BASE_URL}/${path.replace(/^\//, "")}`, {
+    const send = () => fetch(`${API_BASE_URL}/${path.replace(/^\//, "")}`, {
       ...options, method, signal: controller.signal,
       headers: { ...(body instanceof FormData ? {} : { "Content-Type": "application/json" }),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}), ...headers },
+        ...(getAccessToken() ? { Authorization: `Bearer ${getAccessToken()}` } : {}), ...headers },
+      credentials: "include",
       body: body instanceof FormData ? body : body === undefined ? undefined : JSON.stringify(body),
     });
-    if (response.status === 401) throw new Error("Your session has expired. Please sign in again.");
+    let response = await send();
+    if (response.status === 401 && await refreshSession()) response = await send();
+    if (response.status === 401) { clearSession(); throw new Error("Your session has expired. Please sign in again."); }
     if (!response.ok) {
       let detail = `Request failed (${response.status})`;
       try { detail = (await response.json()).message || detail; } catch { /* non-JSON error */ }

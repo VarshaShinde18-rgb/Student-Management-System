@@ -1,0 +1,9 @@
+# Database setup
+
+The Django project uses the official `django.db.backends.mysql` backend and `mysqlclient`. Configure `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, and optionally `DB_CONN_MAX_AGE` in root `.env`. Create the database and a least-privilege application account in MySQL before startup. Use a separate migration account if the runtime account should not have DDL rights.
+
+The current workspace contains no SQL dump or authoritative DDL. `API_SCHEMA_MAPPING.md` is explicitly inferred from frontend forms and does not establish actual column types, constraints, table names, or relationships. Therefore no academic models or academic migrations were generated, and existing tables will not be altered.
+
+The added `accounts.User` model stores app login identity and verified Google profile fields in Django's default auth tables. This is a new authentication schema, not a claim that it matches any existing users table. Before applying migrations to a database with an existing auth schema, inspect it and reconcile table names and fields. After that review, run `python backend/manage.py makemigrations accounts` and `python backend/manage.py migrate` against a disposable/staging database first. Do not run `flush` or destructive migration commands against existing data.
+
+`GET /api/health/` checks application availability. `GET /api/health/database/` is restricted to staff/admin users and returns only available/unavailable status; database exceptions are not returned or logged with credentials. Verify MySQL access using `python backend/manage.py check` and a staging health request after credentials are configured. Authentication migrations are included in `backend/accounts/migrations/`; review them against the target database before applying with `python backend/manage.py migrate`.
